@@ -1,4 +1,17 @@
 {
+    "permissions": {
+        "deny": [
+            "Read(*.env)",
+            "Read(.env.*)",
+            "Read(!.env.example)",
+            "Read(!.env.test)",
+            "Edit(*.env)",
+            "Edit(.env.*)",
+            "Edit(!.env.example)",
+            "Edit(!.env.test)",
+            "Bash(*.env)"
+        ]
+    },
     "hooks": {
         "PreToolUse": [
             {
