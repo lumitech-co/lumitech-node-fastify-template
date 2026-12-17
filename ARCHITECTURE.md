@@ -505,7 +505,7 @@ src/
   module's tests (`test/int/modules/<name>/` or `test/int/<name>/`) plus the journeys; a module
   without integration tests, a shared path (`src/lib`, `src/plugins`, the schema, the test harness,
   dependencies) or an unclassified one runs everything. A break in another module that the map
-  misses is caught by the full run on the default branch.
+  misses is not caught in CI: nothing runs after a merge.
 - Mutation (local only): `npm run test:mutation -- --mutate src/lib/http/http.util.ts` shows
   whether the tests covering a file can fail; the HTML report lands in `reports/mutation/`.
 - Integration: `npm run test:int` (Testcontainers starts Postgres itself; just needs Docker running). Add `docker compose -f docker-compose.test.yml up` only when a test needs the storage emulators.

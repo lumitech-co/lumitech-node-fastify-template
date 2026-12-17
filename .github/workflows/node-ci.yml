@@ -67,7 +67,7 @@ jobs:
                   fi
 
             - name: Prefetch test images in the background
-              if: ${{ env.CI_SKIP != 'true' && (inputs.run-integration && hashFiles('docker-compose.test.yml') != '') }}
+              if: ${{ env.CI_SKIP != 'true' && (github.event_name != 'push' && inputs.run-integration && hashFiles('docker-compose.test.yml') != '') }}
               run: |
                   nohup docker compose -f docker-compose.test.yml pull -q \
                       > "$RUNNER_TEMP/pull.log" 2>&1 &
@@ -233,9 +233,10 @@ jobs:
               if: ${{ env.CI_SKIP != 'true' && (github.event_name == 'pull_request' && steps.has.outputs.test_unit_ci == 'true' && hashFiles('test/unit/architecture/**') != '') }}
               run: npm run test:unit:ci -- test/unit/architecture
 
+            # No tests after a merge (push): the pull request already ran them.
             # Coverage only where a @vitest/coverage-* provider is installed.
             - name: Run all unit tests
-              if: ${{ env.CI_SKIP != 'true' && (github.event_name != 'pull_request' && steps.has.outputs.test_unit_ci == 'true') }}
+              if: ${{ env.CI_SKIP != 'true' && (github.event_name != 'pull_request' && github.event_name != 'push' && steps.has.outputs.test_unit_ci == 'true') }}
               env:
                   COVERAGE_FLAG: ${{ steps.has.outputs.coverage == 'true' && '--coverage' || '' }}
               run: npm run test:unit:ci -- $COVERAGE_FLAG
@@ -282,7 +283,7 @@ jobs:
             - name: Decide whether to run integration tests
               if: ${{ env.CI_SKIP != 'true' }}
               env:
-                  ENABLED: ${{ inputs.run-integration && steps.has.outputs.test_int_ci == 'true' }}
+                  ENABLED: ${{ github.event_name != 'push' && inputs.run-integration && steps.has.outputs.test_int_ci == 'true' }}
                   SELECTED: ${{ steps.select.outputs.run }}
               run: |
                   if [ "$ENABLED" != "true" ] || [ "$SELECTED" = "false" ]; then

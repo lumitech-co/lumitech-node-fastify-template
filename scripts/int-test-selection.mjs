@@ -3,7 +3,8 @@
  * towards running more: a shared or unclassified path, or a module without
  * integration tests of its own, runs the whole suite. A module's tests live in
  * test/int/modules/<name>/ (template layout) or test/int/<name>/.
- * Cross-module breakage a path map cannot see is caught by the full run on main.
+ * Nothing runs the whole suite after a merge, so cross-module breakage a path
+ * map cannot see goes unnoticed until a pull request selects that module.
  * The CLI is select-int-tests.mjs.
  */
 

@@ -86,6 +86,15 @@ which calls only v4; testcontainers and the Prisma generators are dev only. \
 Our own code does not import uuid. The fix needs @google-cloud/storage 8.
 """
 
+[[IgnoredVulns]]
+id = "GHSA-c6wh-w8c3-cv3g"
+ignoreUntil = 2027-02-03
+reason = """
+glob 7.2.3 and 8.1.0 (commitizen, rimraf, archiver-utils, npm-packlist). Dev \
+only, the patterns come from those tools and this repository, never request \
+input. Fixed in glob 14.0.6, whose API those callers cannot load.
+"""
+
 [[PackageOverrides]]
 name = "minimatch"
 version = "3.1.5"
